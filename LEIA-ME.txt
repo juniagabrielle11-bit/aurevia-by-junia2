@@ -1,0 +1,5 @@
+Aurévia by Junia - pacote web (PWA)
+1) Publique TODA esta pasta num site gratuito com HTTPS na raiz (ex.: Netlify Drop, Cloudflare Pages).
+2) Em pwabuilder.com informe o endereço do site e gere o pacote Android (Signing key: New).
+3) Coloque o assetlinks.json do ZIP gerado em /.well-known/assetlinks.json do seu site.
+Dados do app ficam no aparelho; faça backup pela tela Backup.

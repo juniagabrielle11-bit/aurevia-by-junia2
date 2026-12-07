@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Aurévia by Junia</title>
+<meta name="claude:search" content="Aplicativo pessoal de moda e estilo em português: closet digital com fotos, criação de looks, consultora de combinações, guia de beleza, lojas salvas e backup. Visual azul-noite, ameixa e dourado. Parecido com apps de closet e organização de looks.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17213B">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@400;500;600&display=swap">
+<style>
+:root{--nn:#17213B;--am:#4A315C;--rq:#B8788C;--cr:#F2E9DC;--du:#C9A86A;--card:rgba(242,233,220,.07);--bd:rgba(201,168,106,.35);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:linear-gradient(165deg,var(--nn) 30%,var(--am) 140%) fixed;color:var(--cr);font:400 15px/1.5 Montserrat,system-ui,sans-serif}
+#app{max-width:480px;margin:0 auto}
+main{padding:16px 16px 110px}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;margin:0}
+h2{font-size:24px;color:var(--du);margin:22px 0 10px}
+h3{font-size:19px}
+.hero{position:relative;text-align:center;padding:38px 12px 30px;border:1px solid var(--bd);border-radius:22px;background:radial-gradient(circle at 20% 25%,var(--du) 0 1px,transparent 2px),radial-gradient(circle at 80% 18%,var(--cr) 0 1px,transparent 2px),radial-gradient(circle at 68% 78%,var(--du) 0 1.5px,transparent 2.5px),radial-gradient(circle at 12% 80%,var(--cr) 0 1px,transparent 2px),linear-gradient(180deg,rgba(74,49,92,.55),rgba(23,33,59,.2))}
+.hero h1{font-size:54px;letter-spacing:.06em;color:var(--du);line-height:1}
+.by{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;margin:2px 0 12px}
+.kick{margin:0 0 6px;color:var(--rq);letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+.lead{margin:0 auto;max-width:280px;opacity:.85;font-size:14px}
+.sig{text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--du);font-size:22px;margin:28px 0 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.stat{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 6px;text-align:center}
+.stat b{display:block;font:600 26px 'Cormorant Garamond',serif;color:var(--du)}
+.stat span{font-size:11px;opacity:.8}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:12px}
+.card p{margin:6px 0}
+.small,small{font-size:12px;opacity:.75}
+.note{border-left:3px solid var(--rq);background:rgba(184,120,140,.12);padding:10px 12px;border-radius:8px;font-size:13px;margin:12px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{appearance:none;border:1px solid var(--du);background:transparent;color:var(--cr);font:500 13px Montserrat,sans-serif;padding:10px 14px;border-radius:999px;cursor:pointer;text-decoration:none;display:inline-block;min-height:40px}
+.btn.pri{background:linear-gradient(135deg,var(--du),#e3cb94);color:var(--nn);font-weight:600;border-color:transparent}
+.btn.rose{border-color:var(--rq);color:var(--rq)}
+.btn.blk{display:block;width:100%;text-align:center}
+.go{display:flex;gap:12px;align-items:center;width:100%;text-align:left;cursor:pointer;color:inherit;font:inherit}
+.go i{font-style:normal;font-size:22px;color:var(--du);width:30px;text-align:center}
+label{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--du);margin:12px 0 4px}
+input,select,textarea{width:100%;background:rgba(23,33,59,.75);color:var(--cr);border:1px solid var(--bd);border-radius:10px;padding:11px;font:inherit;font-size:15px}
+textarea{min-height:90px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.chip{border:1px solid var(--bd);background:transparent;color:var(--cr);border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap;min-height:40px}
+.chip.on{background:var(--rq);border-color:var(--rq);color:#fff}
+.scroll{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin:0 -16px;padding-left:16px;padding-right:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pc{background:var(--card);border:1px solid var(--bd);border-radius:14px;overflow:hidden}
+.pc img,.ph{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:var(--am)}
+.ph{display:flex;align-items:center;justify-content:center;font-size:34px;color:var(--du)}
+.pc div.in{padding:8px 10px}
+.pc b{display:block;font-size:14px}
+.mini{display:flex;gap:6px;margin:8px 0}
+.mini img,.mini .ph{width:54px;height:72px;aspect-ratio:auto;border-radius:8px;font-size:18px}
+.tabs{display:flex;border:1px solid var(--bd);border-radius:999px;margin-bottom:14px;overflow:hidden}
+.tabs button{flex:1;background:none;border:0;color:var(--cr);padding:11px;font:500 14px Montserrat;cursor:pointer}
+.tabs .on{background:var(--du);color:var(--nn)}
+#nav{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;display:flex;background:rgba(23,33,59,.96);border-top:1px solid var(--bd);padding:6px 2px calc(6px + env(safe-area-inset-bottom,0px));backdrop-filter:blur(8px);z-index:5}
+#nav button{flex:1;background:none;border:0;color:var(--cr);opacity:.6;font:500 9.5px system-ui,sans-serif;padding:4px 0;cursor:pointer;min-width:0}
+#nav button i{display:block;font-style:normal;font-size:19px;margin-bottom:1px}
+#nav .on{opacity:1;color:var(--du)}
+#sheet{position:fixed;inset:0;background:rgba(10,14,28,.7);display:none;z-index:10;overflow-y:auto}
+#sheet.show{display:block}
+#sheet .box{max-width:480px;margin:6vh auto 0;background:linear-gradient(170deg,var(--nn),var(--am));border:1px solid var(--bd);border-radius:22px 22px 0 0;padding:18px 16px calc(24px + env(safe-area-inset-bottom,0px));min-height:90vh}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--du);color:var(--nn);padding:10px 16px;border-radius:18px;font-weight:600;font-size:13px;z-index:20;display:none;max-width:90%;text-align:center}
+.star{background:none;border:0;color:var(--du);font-size:24px;cursor:pointer;min-width:44px;min-height:44px}
+@media(max-width:340px){#nav button{font-size:8.5px!important}#nav button i{font-size:17px!important}h1{font-size:44px!important}}
+.sw{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--du);margin-right:6px}
+</style>
+</head>
+<body>
+<div id="app"><main id="main"></main><nav id="nav"></nav></div>
+<div id="sheet"></div><div id="toast" role="status"></div>
+<script>
+const CATS=['Blusas','Calças','Saias','Vestidos','Conjuntos','Sapatos','Bolsas','Acessórios'];
+const OCAS=['Trabalho','Casual','Encontro','Festa','Evento formal','Viagem'];
+const ESTS=['Clássico','Romântico','Minimalista','Boho','Casual chic','Noturno','Ousado'];
+const CLIM=['Qualquer','Quente','Ameno','Frio'];
+const NAV=[['inicio','Início','✦'],['closet','Closet','◈'],['consultora','Consultora','✧'],['beleza','Beleza','❀'],['lojas','Lojas','◇'],['conta','Conta','◉'],['backup','Backup','⇅']];
+const blank=()=>({v:1,perfil:{nome:'',estilos:[],cores:'',med:{},fotosBackup:true},pecas:[],looks:[],produtos:[],beleza:{pref:{},refs:[]},meta:{}});
+let S=blank(),view='inicio',tab='pecas',filtro='Todas',soFav=false,cs={o:'Casual',c:'Ameno',e:''},sug=[],off=0,foto=null,edId=null,pend=null,imp=null,bk='',draft={};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const val=i=>($(i)?.value||'').trim();
+const cv=i=>[...document.querySelectorAll('#'+i+' .on')].map(e=>e.dataset.v);
+const hoje=()=>new Date().toISOString().slice(0,10);
+
+/* ---------- Armazenamento persistente (IndexedDB, com reserva em localStorage) ---------- */
+const DB={open:()=>new Promise((ok,no)=>{const r=indexedDB.open('aurevia',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}),
+async get(){try{const d=await this.open();return await new Promise(ok=>{const q=d.transaction('kv').objectStore('kv').get('s');q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)})}catch(e){try{return JSON.parse(localStorage.getItem('aurevia')||'null')}catch(_){return null}}},
+async set(s){try{const d=await this.open();await new Promise((ok,no)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(s,'s');t.oncomplete=ok;t.onerror=()=>no(t.error)});return true}catch(e){try{localStorage.setItem('aurevia',JSON.stringify(s));return true}catch(_){toast('Não foi possível salvar neste aparelho.');return false}}}};
+const save=()=>DB.set(S);
+const mergeState=o=>{const b=blank();return {...b,...o,perfil:{...b.perfil,...(o.perfil||{}),med:{...(o.perfil?.med||{})}},beleza:{pref:{},refs:[],...(o.beleza||{})},meta:{...(o.meta||{})}}};
+
+/* ---------- Utilidades de interface ---------- */
+let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',Math.max(3200,m.length*60))};
+const sheet=h=>{$('sheet').innerHTML='<div class="box">'+h+'</div>';$('sheet').classList.add('show');$('sheet').scrollTop=0;document.body.style.overflow='hidden'};
+const closeSheet=()=>{$('sheet').classList.remove('show');$('sheet').innerHTML='';document.body.style.overflow=''};
+const ask=(m,fn,lab='Confirmar')=>{pend=fn;sheet(`<h3>${esc(m)}</h3><div class="row" style="margin-top:16px"><button class="btn pri" data-a="ok">${lab}</button><button class="btn" data-a="x">Cancelar</button></div>`)};
+const sel=(id,o,v,ph)=>`<select id="${id}">${ph?`<option value="">${ph}</option>`:''}${o.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('')}</select>`;
+const chips=(id,o,on=[])=>`<div class="chips" id="${id}">${o.map(x=>`<button type="button" class="chip${on.includes(x)?' on':''}" data-a="tg" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>`;
+const thumb=p=>p?.foto?`<img src="${p.foto}" alt="${esc(p.nome)}">`:`<div class="ph">${p?'◈':'?'}</div>`;
+const erroFoto=(f,x)=>{const ext=(f.name.split('.').pop()||'').toLowerCase(),heic=/hei[cf]/.test(f.type+ext);return heic?`Não consegui converter esta foto HEIC (${(x&&x.message)||'erro'}). Alternativa: tire um print da foto na galeria e use o print, ou configure a câmera para salvar em JPG.`:`Não foi possível ler a foto (${(x&&x.message)||'erro'}; tipo: ${f.type||ext||'desconhecido'}, ${(f.size/1048576).toFixed(1)} MB). Tente outra foto, de preferência JPG ou PNG.`};
+const carregarHeic=()=>window.heic2any?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/heic2any@0.0.4';s.onload=()=>window.heic2any?ok():no(new Error('conversor HEIC indisponível'));s.onerror=()=>no(new Error('não foi possível baixar o conversor HEIC; precisa de internet'));document.head.appendChild(s)});
+const comprimir=async f=>{let src,w,h,u;
+try{src=await createImageBitmap(f,{imageOrientation:'from-image'});w=src.width;h=src.height}
+catch(e){if(/hei[cf]/.test((f.type+' '+f.name).toLowerCase())){await carregarHeic();const r=await heic2any({blob:f,toType:'image/jpeg',quality:.8});f=Array.isArray(r)?r[0]:r}u=URL.createObjectURL(f);src=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('formato não suportado'));i.src=u});w=src.naturalWidth;h=src.naturalHeight}
+try{const k=Math.min(1,640/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));c.getContext('2d').drawImage(src,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.72)}finally{u&&URL.revokeObjectURL(u);src.close&&src.close()}};
+const field=(l,id,v='',ph='',t='text')=>`<label for="${id}">${l}</label><input id="${id}" type="${t}" value="${esc(v)}" placeholder="${esc(ph)}">`;
+
+/* ---------- Telas ---------- */
+const V={};
+V.inicio=()=>{const f=S.looks.filter(l=>l.fav).length,n=S.perfil.nome;
+const prox=!S.pecas.length?['closet','Cadastre sua primeira peça','Fotografe uma roupa e comece seu closet digital.']:!S.perfil.nome?['conta','Complete seu perfil','Conte seu nome, estilos e cores favoritas.']:['consultora','Peça uma combinação','A consultora monta looks com as suas peças.'];
+return `<section class="hero"><p class="kick">${n?'Olá, '+esc(n):'Bem-vinda'}</p><h1>Aurévia</h1><p class="by">by Junia</p><p class="lead">Sua consultora pessoal de moda, beleza, estilo e imagem.</p></section>
+<div class="stats"><div class="stat"><b>${S.pecas.length}</b><span>peças</span></div><div class="stat"><b>${S.looks.length}</b><span>looks</span></div><div class="stat"><b>${f}</b><span>favoritos</span></div></div>
+<h2>Próximo passo</h2><button class="card go" data-a="go" data-v="${prox[0]}"><i>✦</i><span><b>${prox[1]}</b><br><small>${prox[2]}</small></span></button>
+<h2>Seu universo</h2>${NAV.slice(1).map(x=>`<button class="card go" data-a="go" data-v="${x[0]}" style="margin-bottom:8px"><i>${x[2]}</i><b>${x[1]==='Closet'?'Meu Closet':x[1]==='Consultora'?'Consultora IA':x[1]==='Conta'?'Minha Conta':x[1]}</b></button>`).join('')}
+<p class="sig">Junia Gabrielle</p>`};
+
+V.closet=()=>{let h=`<h2 style="margin-top:6px">Meu Closet</h2><div class="tabs"><button data-a="tab" data-v="pecas" class="${tab==='pecas'?'on':''}">Peças</button><button data-a="tab" data-v="looks" class="${tab==='looks'?'on':''}">Looks</button></div>`;
+if(tab==='pecas'){const L=S.pecas.filter(p=>filtro==='Todas'||p.cat===filtro);
+h+=`<button class="btn pri blk" data-a="addp">+ Adicionar peça</button><div class="scroll" style="margin-top:12px">${['Todas',...CATS].map(c=>`<button class="chip${c===filtro?' on':''}" data-a="fil" data-v="${c}">${c}</button>`).join('')}</div>`;
+h+=L.length?`<div class="grid">${L.map(p=>`<div class="pc">${thumb(p)}<div class="in"><b>${esc(p.nome)}</b><small>${esc(p.cat)}${p.cores?' · '+esc(p.cores):''}</small><div class="row" style="margin-top:8px"><button class="btn" style="padding:6px 12px" data-a="edp" data-id="${p.id}">Editar</button><button class="btn rose" style="padding:6px 12px" data-a="delp" data-id="${p.id}">Excluir</button></div></div></div>`).join('')}</div>`:`<div class="note">${S.pecas.length?'Nenhuma peça nesta categoria.':'Seu closet está vazio. Adicione a primeira peça com uma foto.'}</div>`}
+else{const L=S.looks.filter(l=>!soFav||l.fav);
+h+=`<div class="row"><button class="btn pri" data-a="addl">+ Criar look</button><button class="chip${soFav?' on':''}" data-a="sfav">★ Favoritos</button></div><div style="margin-top:12px">`;
+h+=L.length?L.map(l=>{const it=l.itens.map(i=>S.pecas.find(p=>p.id===i)).filter(Boolean);return `<div class="card"><div class="row" style="justify-content:space-between"><h3>${esc(l.nome)}</h3><button class="star" data-a="fav" data-id="${l.id}" aria-label="Favoritar">${l.fav?'★':'☆'}</button></div><small>${esc(l.ocasiao||'')}</small><div class="mini">${it.map(thumb).join('')}</div><p class="small">${it.map(p=>esc(p.nome)).join(' + ')}</p><button class="btn rose" data-a="dell" data-id="${l.id}">Excluir</button></div>`}).join(''):`<div class="note">${soFav?'Nenhum look favorito ainda.':'Nenhum look criado. Combine suas peças em um look.'}</div>`;h+='</div>'}
+return h};
+
+V.consultora=()=>{const hasP=S.pecas.length;
+let h=`<h2 style="margin-top:6px">Consultora IA</h2><p class="small">Combina as peças que você cadastrou com ocasião, clima, estilo e suas cores favoritas.</p>
+<label>Ocasião</label>${sel('co',OCAS,cs.o)}<label>Clima</label>${sel('cm',CLIM.slice(1),cs.c)}<label>Estilo (opcional)</label>${sel('ce',ESTS,cs.e,'Qualquer estilo')}
+<button class="btn pri blk" style="margin-top:14px" data-a="sug">Sugerir looks</button>`;
+if(!hasP)h+='<div class="note">Cadastre algumas peças no Closet para receber combinações.</div>';
+h+=sug.map((s,i)=>`<div class="card" style="margin-top:12px"><h3>${esc(s.titulo)}</h3><div class="mini">${s.itens.map(thumb).join('')}</div><p><b>${s.itens.map(p=>esc(p.nome)).join(' + ')}</b></p><p class="small">${s.expl}</p><button class="btn" data-a="salv" data-i="${i}">Salvar como look</button></div>`).join('');
+if(sug.length)h+=`<button class="btn blk" style="margin-top:6px" data-a="mais">Gerar outras opções</button>`;
+h+=`<div class="note"><b>Como funciona:</b> as sugestões são geradas por regras dentro do aparelho, sem enviar suas fotos a nenhum serviço. A <b>análise de fotografias por IA</b> depende de um serviço externo de IA e ainda não está conectada.</div>`;return h};
+
+const SUB={Quente:{p:'dourado, terracota, pêssego, coral, verde-oliva e mostarda',m:'blush pêssego ou coral, batom terracota e sombras douradas ou cobre',c:'mel, caramelo, cobre ou castanho dourado'},Frio:{p:'rosa-queimado, ameixa, azul, prata, vinho e cinza-azulado',m:'blush rosado, batom ameixa ou berry e sombras acinzentadas ou lilás',c:'chocolate frio, borgonha ou castanho acinzentado'},Neutro:{p:'a maioria dos tons funciona; equilibre entre quentes e frios',m:'blush rosa-pêssego, batom rosado nude e sombras bronze suaves',c:'castanho médio, chocolate ou reflexos suaves'}};
+const HAIR={Liso:'hidratação leve, protetor térmico e cuidado com a oleosidade na raiz.',Ondulado:'leave-in leve, finalização com difusor e hidratação semanal.',Cacheado:'alternar hidratação, nutrição e reconstrução; finalizar com o cabelo úmido.',Crespo:'hidratação profunda, selagem das pontas e proteção noturna (touca ou fronha de cetim).'};
+const ROSTO={Oval:'é versátil: quase todo penteado funciona.',Redondo:'volume no topo e repartição lateral alongam a imagem.',Quadrado:'ondas suaves e franja lateral suavizam os ângulos.',Coração:'franja lateral e volume na altura do queixo equilibram as proporções.',Alongado:'franja e volume nas laterais encurtam visualmente o rosto.'};
+const COMBO={Trabalho:['pele uniforme e batom rosa-queimado','coque baixo ou cabelo alinhado','peças estruturadas em tons neutros'],Casual:['pele leve e gloss','trança solta ou rabo de cavalo','jeans e blusa confortável com um detalhe dourado'],Encontro:['olhar suave e blush rosado','ondas soltas','vestido ou blusa delicada com acessório discreto'],Festa:['olhos esfumados e batom ameixa','cabelo com ondas marcadas ou preso alto','peça de brilho ou azul-noite com dourado'],'Evento formal':['maquiagem clássica com batom vinho','coque elegante','vestido longo ou conjunto de alfaiataria'],Viagem:['pele natural com protetor solar','trança ou coque prático','peças versáteis que se misturam']};
+V.beleza=()=>{const p=S.beleza.pref,sb=SUB[p.sub];
+let h=`<h2 style="margin-top:6px">Beleza</h2><p class="small">Registre suas preferências para receber orientações gerais. Elas não substituem avaliação de um profissional.</p>
+<label>Tom de pele</label>${sel('bt',['Muito clara','Clara','Média','Morena','Escura'],p.tom,'Escolha')}<label>Subtom</label>${sel('bs',['Quente','Frio','Neutro','Não sei'],p.sub,'Escolha')}<label>Tipo de cabelo</label>${sel('bc',Object.keys(HAIR),p.cab,'Escolha')}<label>Formato do rosto</label>${sel('br',Object.keys(ROSTO),p.ros,'Escolha')}${field('Cabelo atual / desejado','bd',p.desejo||'','ex.: castanho com mel')}
+<button class="btn pri blk" style="margin-top:14px" data-a="savb">Salvar preferências</button>`;
+h+=`<h2>Orientações para você</h2>`;
+if(sb)h+=`<div class="card"><h3>Coloração pessoal</h3><p>Cores que costumam favorecer: ${sb.p}.</p><p>Maquiagem: ${sb.m}.</p><p>Cabelo: ${sb.c}.</p></div>`;else if(p.sub==='Não sei')h+=`<div class="note">Pista: veias do pulso mais azuladas sugerem subtom frio; mais esverdeadas, quente; as duas, neutro. É apenas uma indicação.</div>`;
+if(p.cab)h+=`<div class="card"><h3>Cuidados capilares</h3><p>Cabelo ${p.cab.toLowerCase()}: ${HAIR[p.cab]}</p></div>`;
+if(p.ros)h+=`<div class="card"><h3>Penteados</h3><p>Rosto ${p.ros.toLowerCase()}: ${ROSTO[p.ros]}</p></div>`;
+if(!sb&&!p.cab&&!p.ros&&p.sub!=='Não sei')h+='<div class="note">Preencha e salve as preferências acima para ver as orientações.</div>';
+h+=`<h2>Cabelo + maquiagem + roupa</h2>${Object.entries(COMBO).map(([k,v])=>`<div class="card"><h3>${k}</h3><p class="small">Maquiagem: ${v[0]}<br>Cabelo: ${v[1]}<br>Roupa: ${v[2]}</p></div>`).join('')}
+<h2>Referências</h2>${field('Título ou ideia','rt','','ex.: batom ameixa')}${field('Link (https://) ou anotação','rl','','opcional')}<button class="btn blk" style="margin-top:10px" data-a="addr">Adicionar referência</button>
+${S.beleza.refs.map(r=>`<div class="card" style="margin-top:10px"><b>${esc(r.t)}</b>${r.l?(/^https:\/\//.test(r.l)?`<p><a style="color:var(--du)" href="${esc(r.l)}" target="_blank" rel="noopener noreferrer">Abrir link</a></p>`:`<p class="small">${esc(r.l)}</p>`):''}<button class="btn rose" data-a="delr" data-id="${r.id}">Excluir</button></div>`).join('')}`;return h};
+
+V.lojas=()=>{const q=encodeURIComponent(cs.q||'');const qs=(cs.q||'').trim();
+const lk=[['Google Shopping',`https://www.google.com/search?tbm=shop&q=${q}`],['Mercado Livre',`https://lista.mercadolivre.com.br/${encodeURIComponent(qs.replace(/\s+/g,'-'))}`],['Shopee',`https://shopee.com.br/search?keyword=${q}`],['Amazon',`https://www.amazon.com.br/s?k=${q}`]];
+return `<h2 style="margin-top:6px">Lojas</h2><div class="note">A Aurévia não consulta preços nem estoques. Os botões abaixo abrem a busca na loja escolhida, e os preços aparecem lá. Aqui você salva o que encontrar, com o preço e o link que você mesma registrar.</div>
+${field('O que você procura?','lq',cs.q||'','ex.: bolsa estruturada creme')}<div class="row" style="margin-top:10px">${qs?lk.map(l=>`<a class="btn" href="${l[1]}" target="_blank" rel="noopener noreferrer">${l[0]}</a>`).join(''):'<button class="btn pri" data-a="busca">Preparar busca</button>'}</div>${qs?'<button class="chip" style="margin-top:8px" data-a="busca">Atualizar busca</button>':''}
+<h2>Salvar produto</h2>${field('Produto','pn2','','ex.: Bolsa creme')}${field('Loja','pl2','','')}${field('Preço (como visto na loja)','pp2','','ex.: R$ 199,90')}${field('Link (https://)','pk2','','')}<button class="btn pri blk" style="margin-top:12px" data-a="addprod">Salvar produto</button>
+<h2>Meus produtos</h2>${S.produtos.length?S.produtos.map(p=>`<div class="card"><div class="row" style="justify-content:space-between"><h3>${esc(p.nome)}</h3><button class="star" data-a="favprod" data-id="${p.id}" aria-label="Favoritar">${p.fav?'★':'☆'}</button></div><p class="small">${esc(p.loja||'Loja não informada')} · ${p.preco?esc(p.preco):'preço não informado'}</p><div class="row">${p.link?`<a class="btn" href="${esc(p.link)}" target="_blank" rel="noopener noreferrer">Abrir</a>`:''}<button class="btn rose" data-a="delprod" data-id="${p.id}">Excluir</button></div></div>`).join(''):'<div class="note">Nenhum produto salvo.</div>'}`};
+
+V.conta=()=>{const p=S.perfil,m=p.med||{};
+return `<h2 style="margin-top:6px">Minha Conta</h2>${field('Nome','an',p.nome,'Como quer ser chamada')}<label>Estilos que combinam com você</label>${chips('ae',ESTS,p.estilos)}${field('Cores favoritas','ac',p.cores,'ex.: azul-noite, rosa, dourado')}
+<h2>Medidas (opcional)</h2><div class="grid">${[['alt','Altura (cm)'],['bus','Busto (cm)'],['cin','Cintura (cm)'],['qua','Quadril (cm)'],['cal','Calçado'],['man','Manequim']].map(x=>`<div>${field(x[1],'m_'+x[0],m[x[0]]||'')}</div>`).join('')}</div>
+<button class="btn pri blk" style="margin-top:14px" data-a="savc">Salvar perfil</button>
+<h2>Privacidade</h2><div class="card"><p>Seus dados e fotos ficam salvos somente neste aparelho, no armazenamento do navegador. Nada é enviado a servidores.</p><label style="display:flex;gap:10px;align-items:center;text-transform:none;letter-spacing:0;font-size:14px;color:var(--cr)"><input type="checkbox" id="af" style="width:auto"${p.fotosBackup?' checked':''}> Incluir fotos nos backups</label><button class="btn" style="margin-top:10px" data-a="savc">Salvar configuração</button></div>
+<button class="btn rose blk" data-a="apagar">Apagar todos os dados</button>`};
+
+V.backup=()=>{const u=S.meta.ultimoBackup;
+return `<h2 style="margin-top:6px">Backup</h2><div class="card"><p>Seus dados ficam neste aparelho. Se limpar os dados do navegador ou trocar de celular, só um backup preserva tudo.</p><p class="small">${u?'Último backup concluído em '+new Date(u).toLocaleString('pt-BR'):'Nenhum backup feito ainda.'}</p>
+<p><b>${S.pecas.length}</b> peças · <b>${S.looks.length}</b> looks · <b>${S.produtos.length}</b> produtos</p></div>
+<button class="btn pri blk" data-a="exp">Exportar backup</button><button class="btn blk" style="margin-top:8px" data-a="cop">Copiar backup como texto</button>
+<h2>Importar</h2><label for="bf">Arquivo de backup (.json)</label><input id="bf" type="file" accept=".json,application/json">
+<label for="bt2">Ou cole o texto do backup</label><textarea id="bt2" placeholder="Cole aqui"></textarea><button class="btn blk" style="margin-top:8px" data-a="impt">Importar texto colado</button>${bk?`<label>Texto do backup</label><textarea id="bo" readonly>${esc(bk)}</textarea>`:''}`};
+
+/* ---------- Consultora: regras locais ---------- */
+function gerar(){cs.o=val('co')||cs.o;cs.c=val('cm')||cs.c;cs.e=val('ce');
+const cores=(S.perfil.cores||'').toLowerCase().split(/[,;]+/).map(x=>x.trim()).filter(Boolean);
+const sc=p=>{let s=0,w=[];if(p.ocasioes?.includes(cs.o)){s+=3;w.push('foi marcada para '+cs.o.toLowerCase())}
+if(!p.clima||p.clima==='Qualquer'||p.clima===cs.c){s+=1;if(p.clima===cs.c)w.push('combina com o clima '+cs.c.toLowerCase())}else s-=3;
+if(cs.e&&p.estilo===cs.e){s+=2;w.push('é do estilo '+cs.e.toLowerCase())}
+if(cores.some(c=>(p.cores||'').toLowerCase().includes(c))){s+=1;w.push('usa uma das suas cores favoritas')}
+return {p,s,w}};
+const rk=c=>S.pecas.filter(p=>c.includes(p.cat)).map(sc).filter(x=>x.s>=0).sort((a,b)=>b.s-a.s);
+const Vd=rk(['Vestidos','Conjuntos']),T=rk(['Blusas']),B=rk(['Calças','Saias']),Sh=rk(['Sapatos']),Bg=rk(['Bolsas']),Ac=rk(['Acessórios']);
+const bases=Vd.map(v=>[v]);T.forEach(t=>B.forEach(b=>bases.push([t,b])));
+const avg=a=>a.reduce((s,x)=>s+x.s,0)/a.length;bases.sort((a,b)=>avg(b)-avg(a));
+sug=[];if(!bases.length){toast('Cadastre blusas, calças, saias, vestidos ou conjuntos para gerar looks.');render();return}
+const n=Math.min(3,bases.length);
+for(let i=0;i<n;i++){const b=bases[(off+i)%bases.length];const ex=[Sh,Bg,Ac].map(l=>l.length?l[(off+i)%l.length]:null);const all=[...b,...ex.filter(Boolean)];
+const falta=[!Sh.length&&'sapatos',!Bg.length&&'bolsas',!Ac.length&&'acessórios'].filter(Boolean);
+const razoes=all.filter(x=>x.w.length).map(x=>`${esc(x.p.nome)} ${x.w.join(' e ')}`);
+const dica={Frio:' Para o frio, considere uma camada extra (casaco ou blazer).',Quente:' No calor, prefira tecidos leves e respiráveis.',Ameno:' Em clima ameno, uma camada leve resolve a variação de temperatura.'}[cs.c]||'';
+sug.push({titulo:'Look '+(i+1)+' · '+cs.o,itens:all.map(x=>x.p),nome:'Look '+cs.o+' '+(i+1),
+expl:(razoes.length?'Por que esta combinação: '+razoes.join('; ')+'. ':'Nenhuma peça foi marcada para esta ocasião; montei com as que melhor se adaptam ao clima. ')+dica+(falta.length?` Você ainda não cadastrou ${falta.join(', ')}; com eles, o look fica completo.`:'')})}
+render()}
+
+/* ---------- Ações ---------- */
+function openPiece(id){edId=id||null;foto=null;const p=S.pecas.find(x=>x.id===id)||{};
+sheet(`<h3>${id?'Editar peça':'Nova peça'}</h3><label>Foto da peça</label><div class="row"><label class="btn" for="pcam" style="margin:0;text-transform:none;letter-spacing:0;font-size:13px;color:var(--cr)">Tirar foto agora</label><label class="btn" for="pf" style="margin:0;text-transform:none;letter-spacing:0;font-size:13px;color:var(--cr)">Escolher da galeria</label></div><p class="small" style="margin:6px 0 0">Fotos em HEIC são convertidas automaticamente para JPG.</p><input id="pf" type="file" accept="image/*" hidden><input id="pcam" type="file" accept="image/*" capture="environment" hidden><div id="pv" style="margin-top:8px;width:110px">${p.foto?thumb(p):''}</div>
+${field('Nome','pn',p.nome||'','ex.: Blusa de seda rosa')}<label>Categoria</label>${sel('pc',CATS,p.cat||'Blusas')}${field('Cores','pk',p.cores||'','ex.: rosa, creme')}<label>Estilo</label>${sel('pe',ESTS,p.estilo||'','Sem estilo definido')}<label>Ocasiões</label>${chips('po',OCAS,p.ocasioes||[])}<label>Clima</label>${sel('pm',CLIM,p.clima||'Qualquer')}
+<div class="row" style="margin-top:18px"><button class="btn pri" data-a="savp">Salvar</button><button class="btn" data-a="x">Cancelar</button></div>`)}
+function openLook(){if(S.pecas.length<2){toast('Cadastre ao menos duas peças para criar um look.');return}
+sheet(`<h3>Novo look</h3>${field('Nome do look','ln','','ex.: Jantar de sexta')}<label>Ocasião</label>${sel('lo',OCAS,'','Sem ocasião')}<label>Escolha as peças</label><div class="grid" id="lp">${S.pecas.map(p=>`<button type="button" class="pc chip" style="padding:0;border-radius:14px;text-align:left" data-a="tg" data-v="${p.id}">${thumb(p)}<div class="in"><b>${esc(p.nome)}</b><small>${esc(p.cat)}</small></div></button>`).join('')}</div>
+<div class="row" style="margin-top:18px"><button class="btn pri" data-a="savl">Salvar look</button><button class="btn" data-a="x">Cancelar</button></div>`)}
+const A={
+go:d=>{view=d.v;draft={};render();scrollTo(0,0)},x:closeSheet,ok:()=>{const f=pend;pend=null;closeSheet();f&&f()},
+tab:d=>{tab=d.v;render()},fil:d=>{filtro=d.v;render()},sfav:()=>{soFav=!soFav;render()},
+tg:(d,t)=>t.classList.toggle('on'),
+addp:()=>openPiece(),edp:d=>openPiece(d.id),
+async savp(){const nome=val('pn');if(!nome){toast('Dê um nome à peça.');return}const old=S.pecas.find(x=>x.id===edId)||{};
+const p={id:edId||uid(),nome,cat:val('pc'),cores:val('pk'),estilo:val('pe'),ocasioes:cv('po'),clima:val('pm'),foto:foto||old.foto||null};
+if(edId)S.pecas=S.pecas.map(x=>x.id===edId?p:x);else S.pecas.push(p);if(await save()){sug=[];closeSheet();toast('Peça salva.');render()}},
+delp:d=>ask('Excluir esta peça? Ela também sai dos looks.',async()=>{S.pecas=S.pecas.filter(p=>p.id!==d.id);S.looks.forEach(l=>l.itens=l.itens.filter(i=>i!==d.id));S.looks=S.looks.filter(l=>l.itens.length);sug=[];await save();render()},'Excluir'),
+addl:openLook,
+async savl(){const it=cv('lp'),nome=val('ln');if(it.length<2){toast('Escolha ao menos duas peças.');return}S.looks.push({id:uid(),nome:nome||'Look '+(S.looks.length+1),ocasiao:val('lo'),itens:it,fav:false});if(await save()){closeSheet();toast('Look criado.');render()}},
+async fav(d){const l=S.looks.find(x=>x.id===d.id);l.fav=!l.fav;render();await save()},
+dell:d=>ask('Excluir este look?',async()=>{S.looks=S.looks.filter(l=>l.id!==d.id);await save();render()},'Excluir'),
+sug:()=>{off=0;gerar()},mais:()=>{off+=3;gerar()},
+async salv(d){const s=sug[+d.i];S.looks.push({id:uid(),nome:s.nome,ocasiao:cs.o,itens:s.itens.map(p=>p.id),fav:false});if(await save())toast('Look salvo em Closet › Looks.')},
+async savb(){S.beleza.pref={tom:val('bt'),sub:val('bs'),cab:val('bc'),ros:val('br'),desejo:val('bd')};if(await save()){['bt','bs','bc','br','bd'].forEach(k=>delete draft[k]);toast('Preferências salvas.');render()}},
+async addr(){const t=val('rt');if(!t){toast('Informe um título.');return}S.beleza.refs.push({id:uid(),t,l:val('rl')});if(await save()){delete draft.rt;delete draft.rl;render()}},
+delr:async d=>{S.beleza.refs=S.beleza.refs.filter(r=>r.id!==d.id);await save();render()},
+busca:()=>{cs.q=val('lq');render()},
+async addprod(){const nome=val('pn2');if(!nome){toast('Informe o produto.');return}const link=val('pk2');if(link&&!/^https:\/\//.test(link)){toast('O link deve começar com https://');return}S.produtos.push({id:uid(),nome,loja:val('pl2'),preco:val('pp2'),link,fav:false});if(await save()){['pn2','pl2','pp2','pk2'].forEach(k=>delete draft[k]);toast('Produto salvo.');render()}},
+async favprod(d){const p=S.produtos.find(x=>x.id===d.id);p.fav=!p.fav;render();await save()},
+delprod:d=>ask('Excluir este produto?',async()=>{S.produtos=S.produtos.filter(p=>p.id!==d.id);await save();render()},'Excluir'),
+async savc(){const p=S.perfil;p.nome=val('an')||p.nome;if($('an'))p.nome=val('an');if($('ae'))p.estilos=cv('ae');if($('ac'))p.cores=val('ac');if($('m_alt'))p.med=Object.fromEntries(['alt','bus','cin','qua','cal','man'].map(k=>[k,val('m_'+k)]).filter(x=>x[1]));p.fotosBackup=$('af')?$('af').checked:p.fotosBackup;if(await save())toast('Perfil salvo.')},
+apagar:()=>ask('Apagar TODOS os dados deste aparelho? Faça um backup antes. Esta ação não pode ser desfeita.',async()=>{S=blank();await save();view='inicio';render();toast('Dados apagados.')},'Apagar tudo'),
+async exp(){const txt=pacote();try{const d=window.claude&&await claude.use('downloads');if(!d){if(window.claude)throw{code:'unavailable'};baixar(txt);await concluido('salvo em Downloads');return}await d.save({filename:`aurevia-backup-${hoje()}.json`,data:txt});await concluido()}catch(e){if(e&&e.code==='declined'){toast('Exportação cancelada.');return}bk=txt;toast('Download indisponível aqui. Copie o texto abaixo e guarde-o.');render()}},
+async cop(){const txt=pacote();try{await navigator.clipboard.writeText(txt);await concluido('copiado')}catch(e){bk=txt;toast('Selecione e copie o texto abaixo.');render()}},
+impt:()=>preparar(val('bt2')),
+async mesc(){const o=mergeState(imp);const ids=a=>new Set(a.map(x=>x.id));['pecas','looks','produtos'].forEach(k=>{const e=ids(S[k]);S[k]=[...S[k],...o[k].filter(x=>!e.has(x.id))]});const e=ids(S.beleza.refs);S.beleza.refs=[...S.beleza.refs,...(o.beleza.refs||[]).filter(x=>!e.has(x.id))];await fim('mesclado')},
+async subs(){S=mergeState(imp);await fim('restaurado')}};
+async function fim(w){imp=null;if(await save()){closeSheet();render();toast(`Importação concluída: dados ${w}. ${S.pecas.length} peças, ${S.looks.length} looks.`)}}
+const baixar=t=>{const u=URL.createObjectURL(new Blob([t],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=`aurevia-backup-${hoje()}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)};
+function pacote(){const o=JSON.parse(JSON.stringify(S));if(!S.perfil.fotosBackup)o.pecas.forEach(p=>delete p.foto);return JSON.stringify({app:'aurevia',exportadoEm:new Date().toISOString(),...o})}
+async function concluido(w='salvo'){S.meta.ultimoBackup=new Date().toISOString();await save();bk='';render();toast(`Backup concluído (${w}): ${S.pecas.length} peças, ${S.looks.length} looks.`)}
+function preparar(txt){let o;try{o=JSON.parse(txt)}catch(e){toast('Arquivo inválido: não é um backup da Aurévia.');return}
+if(!o||o.app!=='aurevia'||!Array.isArray(o.pecas)){toast('Arquivo inválido: não é um backup da Aurévia.');return}
+imp=o;sheet(`<h3>Importar backup</h3><p>O arquivo contém <b>${o.pecas.length}</b> peças, <b>${(o.looks||[]).length}</b> looks e <b>${(o.produtos||[]).length}</b> produtos.</p><p class="small">Mesclar mantém o que você já tem e adiciona o que falta. Substituir troca tudo pelo conteúdo do arquivo.</p><div class="row"><button class="btn pri" data-a="mesc">Mesclar</button><button class="btn rose" data-a="subs">Substituir tudo</button><button class="btn" data-a="x">Cancelar</button></div>`)}
+
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const f=A[t.dataset.a];if(f)f(t.dataset,t)});
+document.addEventListener('change',async e=>{const t=e.target;
+if((t.id==='pf'||t.id==='pcam')&&t.files[0]){const f0=t.files[0];toast('Processando a foto…');try{foto=await comprimir(f0);$('pv').innerHTML=`<img src="${foto}" style="width:100%;border-radius:10px" alt="Prévia">`}catch(x){foto=null;$('pv').innerHTML='';toast(erroFoto(f0,x))}}
+if(t.id==='bf'&&t.files[0]){const r=new FileReader();r.onload=()=>preparar(r.result);r.onerror=()=>toast('Não foi possível ler o arquivo.');r.readAsText(t.files[0]);t.value=''}});
+document.addEventListener('input',e=>{const t=e.target;if(t.id&&t.closest&&t.closest('#main')&&t.type!=='file'&&t.type!=='checkbox')draft[t.id]=t.value});
+
+function render(){$('main').innerHTML=V[view]();for(const k in draft){const e=$(k);if(e&&e.closest('#main')&&e.type!=='file')e.value=draft[k]}$('nav').innerHTML=NAV.map(n=>`<button class="${n[0]===view?'on':''}" data-a="go" data-v="${n[0]}"><i>${n[2]}</i>${n[1]}</button>`).join('')}
+(async()=>{if(!window.claude&&'serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});const s=await DB.get();if(s&&typeof s==='object')S=mergeState(s);render();
+if(navigator.storage&&navigator.storage.persist)try{navigator.storage.persist()}catch(e){}})();
+</script>
+</body>
+</html>
